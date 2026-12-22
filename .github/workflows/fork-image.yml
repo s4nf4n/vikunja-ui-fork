@@ -1,0 +1,66 @@
+name: fork image
+
+# Builds on every tag push and pushes to ghcr.io/<owner>/<repo>:<tag> plus :latest.
+# Requires: Actions enabled in the fork, and the repo/package visibility decided.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Never a custom runner label from the upstream repo (namespace-profile-*, self-hosted):
+    # those exist only there and the job queues forever here.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image name and tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          # metadata-action lower-cases the path; GHCR rejects uppercase references.
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest
+
+      - name: Version string for the app
+        id: d
+        run: echo "value=$(git describe --tags --always)" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            RELEASE_VERSION=${{ steps.d.outputs.value }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

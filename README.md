@@ -1,3 +1,7 @@
+> **This is a fork.** Unofficial fork of [Vikunja](https://github.com/go-vikunja/vikunja) with a
+> modified task detail view. Not affiliated with, or endorsed by, the Vikunja project.
+> What is different: [FORK.md](FORK.md). No support, no feature requests.
+
 <img src="https://vikunja.io/images/vikunja-logo.svg" alt="" style="display: block;width: 50%;margin: 0 auto;" width="50%"/>
 
 [![Build Status](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml/badge.svg)](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml)

@@ -57,12 +57,6 @@
 						:color="getHexColor(task.hex_color)"
 						class="mie-1"
 					/>
-	
-					<PriorityLabel
-						:priority="task.priority ?? 0"
-						:done="task.done"
-						class="pis-2 mie-1"
-					/>
 
 					<TaskGlanceTooltip :task="task">
 						<RouterLink
@@ -81,12 +75,11 @@
 					:labels="task.labels ?? []"
 				/>
 
-				<AssigneeList
-					v-if="(task.assignees?.length ?? 0) > 0"
-					:assignees="task.assignees ?? []"
-					:avatar-size="25"
-					class="mis-1"
-					:inline="true"
+				<!-- FORK: meta order follows Vorschlag D — labels, priority, due date, avatars -->
+				<PriorityLabel
+					:priority="task.priority ?? 0"
+					:done="task.done"
+					class="mis-1 mie-1"
 				/>
 
 				<Popup
@@ -123,6 +116,14 @@
 						/>
 					</template>
 				</Popup>
+
+				<AssigneeList
+					v-if="(task.assignees?.length ?? 0) > 0"
+					:assignees="task.assignees ?? []"
+					:avatar-size="25"
+					class="mis-1"
+					:inline="true"
+				/>
 
 				<span>
 					<span
@@ -569,6 +570,13 @@ defineExpose({
 		block-size: 2rem;
 		border-inline-start-color: var(--grey-300);
 		border-block-end-color: var(--grey-300);
+	}
+}
+
+// FORK: hide labels in the task list on small screens — the title needs the room.
+@media screen and (max-width: $tablet) {
+	.task :deep(.labels) {
+		display: none;
 	}
 }
 

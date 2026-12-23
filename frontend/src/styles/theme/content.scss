@@ -5,13 +5,27 @@
 	}
 }
 
-// Task detail sections are h2 for a correct heading outline but keep the smaller h3 sizing
+// Task detail sections are h2 for a correct heading outline but keep the smaller h3 sizing.
+// FORK: sections use one small-caps label style, as in the "Vorschlag D" mockup
+// (docs/ui-design.md). Applies to all .task-section-title headings in .content.
 .content h2.task-section-title {
-	font-size: 1.5em;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--grey-500);
+	margin-block-end: .75rem;
 
 	.icon,
 	.is-small {
-		font-size: 1rem;
+		font-size: 1.25rem;
+	}
+
+	.button {
+		font-size: 1.15rem;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--grey-500);
 	}
 }
 

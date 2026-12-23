@@ -1145,4 +1145,26 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 .move-card-leave-active {
 	display: none;
 }
+
+// FORK: bucket titles use the same small-caps heading style as the task detail sections.
+.kanban .bucket-header h2.title.input {
+	font-size: 1.15rem;
+	font-weight: 700 !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--grey-500);
+
+	&:focus,
+	&[contenteditable='true']:focus {
+		text-transform: none;
+		letter-spacing: 0;
+		color: var(--text);
+	}
+}
+
+.kanban .bucket-header .limit {
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: var(--grey-400);
+}
 </style>

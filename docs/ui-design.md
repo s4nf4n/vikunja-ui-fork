@@ -54,7 +54,7 @@ layout: it carries the **remaining decisions** from the proposal over to the res
 | --- | --- | --- |
 | Task detail | `views/tasks/TaskDetailView.vue`, `components/tasks/partials/{TaskPropertyRow,Heading,Comments,Attachments,RelatedTasks}.vue` | to do |
 | Task create / quick add | `components/tasks/{AddTask,TaskForm}.vue`, `components/input/*` | to do |
-| Task list views | `views/tasks/ShowTasks.vue`, `components/tasks/partials/{SingleTaskInProject,ChecklistSummary}.vue`, `components/kanban/*` | to do |
+| Task list views | `views/tasks/ShowTasks.vue`, `components/tasks/partials/{SingleTaskInProject,ChecklistSummary}.vue`, `components/project/views/{ProjectList,ProjectKanban}.vue` | started: small-caps section/bucket headings, labels hidden in the list on mobile (`SingleTaskInProject.vue`) |
 | Projects overview | `views/project/{ListProjects,ProjectView,ProjectInfo}.vue` | to do |
 | Labels / teams / settings | `views/labels/*`, `views/user/settings/*`, `views/admin/*` | later |
 | Login / share pages | `views/user/{Login,Register}.vue`, `components/tasks/partials/LinkShare*` | later |
